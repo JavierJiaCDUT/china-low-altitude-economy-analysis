@@ -1,0 +1,1363 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>中国低空经济：政策、市场与人才培养战略分析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#64748b',
+                        accent: '#3b82f6',
+                        neutral: '#f8fafc',
+                        'base-100': '#ffffff',
+                        'base-200': '#f1f5f9',
+                        'base-300': '#e2e8f0'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        .citation-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #3b82f6;
+        }
+        .citation-link:hover {
+            background-color: #eff6ff;
+            border-bottom: 1px solid #3b82f6;
+        }
+        .toc-fixed {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 280px;
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            z-index: 50;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .content-wrapper {
+            margin-left: 320px;
+            max-width: calc(100% - 340px);
+        }
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                display: none;
+            }
+            .content-wrapper {
+                margin-left: 0;
+                max-width: 100%;
+            }
+        }
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1e40af, transparent);
+            margin: 3rem 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid #3b82f6;
+        }
+        .quote-accent {
+            border-left: 4px solid #1e40af;
+            background: #f8fafc;
+        }
+        
+        /* Mermaid chart styles */
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+        .mermaid-control-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Enhanced mermaid node styling for better contrast */
+        .mermaid .node rect,
+        .mermaid .node circle,
+        .mermaid .node ellipse,
+        .mermaid .node polygon {
+            stroke-width: 2px;
+        }
+        .mermaid .node text {
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        /* Responsive adjustments for mermaid controls */
+        @media (max-width: 1024px) {
+            .mermaid-control-btn:not(.reset-zoom) {
+                display: none;
+            }
+            .mermaid-controls {
+                top: auto;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+  </head>
+
+  <body class="bg-neutral font-sans text-gray-800">
+    <!-- Fixed Table of Contents -->
+    <div class="toc-fixed">
+      <h3 class="font-serif font-bold text-lg text-primary mb-4 border-b border-base-300 pb-2">目录</h3>
+      <nav class="space-y-2 text-sm">
+        <a href="#section-1" class="block py-1 px-2 rounded hover:bg-blue-50 transition-colors">1. 低空经济：国家战略与市场潜力</a>
+        <div class="ml-3 space-y-1">
+          <a href="#section-1-1" class="block py-1 text-xs text-secondary hover:text-primary">1.1 政策背景与战略定位</a>
+          <a href="#section-1-2" class="block py-1 text-xs text-secondary hover:text-primary">1.2 市场规模与增长预测</a>
+          <a href="#section-1-3" class="block py-1 text-xs text-secondary hover:text-primary">1.3 发展面临的挑战</a>
+        </div>
+        <a href="#section-2" class="block py-1 px-2 rounded hover:bg-blue-50 transition-colors">2. 人才培养方案：可行性及市场分析</a>
+        <div class="ml-3 space-y-1">
+          <a href="#section-2-1" class="block py-1 text-xs text-secondary hover:text-primary">2.1 人才需求现状与缺口分析</a>
+          <a href="#section-2-2" class="block py-1 text-xs text-secondary hover:text-primary">2.2 人才培养体系建设的可行性</a>
+          <a href="#section-2-3" class="block py-1 text-xs text-secondary hover:text-primary">2.3 人才培养市场分析</a>
+        </div>
+        <a href="#section-3" class="block py-1 px-2 rounded hover:bg-blue-50 transition-colors">3. 政策建议：推动低空经济高质量发展</a>
+        <div class="ml-3 space-y-1">
+          <a href="#section-3-1" class="block py-1 text-xs text-secondary hover:text-primary">3.1 完善顶层设计与法规体系</a>
+          <a href="#section-3-2" class="block py-1 text-xs text-secondary hover:text-primary">3.2 强化基础设施建设与技术创新</a>
+          <a href="#section-3-3" class="block py-1 text-xs text-secondary hover:text-primary">3.3 优化产业发展环境</a>
+          <a href="#section-3-4" class="block py-1 text-xs text-secondary hover:text-primary">3.4 深化人才培养与引进机制</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <!-- Hero Section -->
+      <section class="relative min-h-[70vh] hero-gradient flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <div class="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Main Title -->
+          <div class="md:col-span-8 text-white">
+            <h1 class="font-serif text-4xl md:text-5xl lg:text-7xl font-bold leading-tight text-shadow mb-6">
+              中国低空经济
+              <em class="italic text-blue-200 whitespace-nowrap">战略分析</em>
+            </h1>
+            <p class="text-lg md:text-xl lg:text-2xl text-blue-100 font-light leading-relaxed text-shadow">
+              政策、市场与人才培养的全面解析
+            </p>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="md:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-effect rounded-lg p-4 sm:p-6 text-center">
+              <div class="text-2xl sm:text-3xl font-bold text-primary">5059.5亿</div>
+              <div class="text-xs sm:text-sm text-secondary mt-1">2023年经济规模</div>
+            </div>
+            <div class="glass-effect rounded-lg p-4 sm:p-6 text-center">
+              <div class="text-2xl sm:text-3xl font-bold text-primary">1.5万亿</div>
+              <div class="text-xs sm:text-sm text-secondary mt-1">2025年预测规模</div>
+            </div>
+            <div class="glass-effect rounded-lg p-4 sm:p-6 text-center">
+              <div class="text-2xl sm:text-3xl font-bold text-primary">100万</div>
+              <div class="text-xs sm:text-sm text-secondary mt-1">无人机操控员人才缺口</div>
+            </div>
+            <div class="glass-effect rounded-lg p-4 sm:p-6 text-center">
+              <div class="text-2xl sm:text-3xl font-bold text-primary">29+</div>
+              <div class="text-xs sm:text-sm text-secondary mt-1">省份政策支持</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 right-10 w-32 h-32 opacity-10">
+          <i class="fas fa-helicopter text-white text-8xl"></i>
+        </div>
+        <div class="absolute bottom-10 left-10 w-24 h-24 opacity-10">
+          <i class="fas fa-plane text-white text-6xl"></i>
+        </div>
+      </section>
+
+      <!-- Executive Summary -->
+      <section class="py-16 bg-base-100">
+        <div class="max-w-4xl mx-auto px-6">
+          <div class="highlight-box p-8 rounded-xl">
+            <h2 class="font-serif text-3xl font-bold text-primary mb-6">核心观点</h2>
+            <div class="prose prose-lg max-w-none">
+              <p class="text-lg leading-relaxed mb-4">
+                中国低空经济正迎来前所未有的发展机遇，其作为国家战略新兴产业，市场规模预计将在未来十年内突破万亿。然而，产业的快速发展与巨大的人才缺口形成了鲜明对比，尤其是在飞行员、维修、空管和数据分析等核心岗位。
+              </p>
+              <p class="text-lg leading-relaxed">
+                因此，加强人才培养和引进，特别是通过支持高校设立相关专业、建立产教融合的培训基地、联合企业开展定向技能培训，不仅是可行的，更是推动低空经济高质量发展的当务之急。这些举措能够有效缓解人才瓶颈，为产业提供持续动力，并催生一个规模庞大、潜力巨大的教育培训市场。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: National Strategy and Market Potential -->
+      <section id="section-1" class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+          <h2 class="font-serif text-4xl font-bold text-primary mb-12 text-center">1. 低空经济：国家战略与市场潜力</h2>
+
+          <!-- Policy Background -->
+          <div id="section-1-1" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">1.1 政策背景与战略定位</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+              <div>
+                <h4 class="font-semibold text-xl text-primary mb-4">国家层面政策支持</h4>
+                <div class="space-y-4">
+                  <div class="quote-accent p-4 rounded">
+                    <p class="font-medium text-gray-800">2021年：低空经济概念首次纳入国家规划</p>
+                    <p class="text-sm text-secondary mt-1">
+                      标志着正式进入国家发展战略视野 <a href="https://www.xjnu.edu.cn/__local/A/89/4B/BE409DAE215B79FB7879914FE90_D345782D_181496.pdf?e=.pdf" class="citation-link" target="_blank" rel="noopener noreferrer">[51]</a>
+                    </p>
+                  </div>
+                  <div class="quote-accent p-4 rounded">
+                    <p class="font-medium text-gray-800">2022年12月：国务院明确发展低空旅游新业态</p>
+                    <p class="text-sm text-secondary mt-1">
+                      《扩大内需战略规划纲要》提出加快培育低空旅游等新业态 <a href="https://www.xjnu.edu.cn/__local/A/89/4B/BE409DAE215B79FB7879914FE90_D345782D_181496.pdf?e=.pdf" class="citation-link" target="_blank">[51]</a>
+                    </p>
+                  </div>
+                  <div class="quote-accent p-4 rounded">
+                    <p class="font-medium text-gray-800">2023年12月：定位为&#34;战略性新兴产业&#34;</p>
+                    <p class="text-sm text-secondary mt-1">
+                      中央经济工作会议明确将低空经济定位为战略性新兴产业 <a href="https://www.xjnu.edu.cn/__local/A/89/4B/BE409DAE215B79FB7879914FE90_D345782D_181496.pdf?e=.pdf" class="citation-link" target="_blank">[51]</a>
+                    </p>
+                  </div>
+                  <div class="quote-accent p-4 rounded">
+                    <p class="font-medium text-gray-800">2024年1月：《无人驾驶航空器飞行管理暂行条例》施行</p>
+                    <p class="text-sm text-secondary mt-1">
+                      标志着中国无人机产业进入&#34;有法可依&#34;新阶段 <a href="https://www.xjnu.edu.cn/__local/A/89/4B/BE409DAE215B79FB7879914FE90_D345782D_181496.pdf?e=.pdf" class="citation-link" target="_blank">[51]</a>
+                    </p>
+                  </div>
+                  <div class="quote-accent p-4 rounded">
+                    <p class="font-medium text-gray-800">2024年3月：首次写入《政府工作报告》</p>
+                    <p class="text-sm text-secondary mt-1">
+                      作为&#34;新增长引擎&#34;写入政府工作报告 <a href="http://www.qstheory.cn/20250323/469907fce8314a69b6aea9267a26ee30/c.html" class="citation-link" target="_blank">[35]</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <img src="https://kimi-web-img.moonshot.cn/img/img.36krcdn.com/464b6e74206b098788a2d3366bf400f500cd71ca" alt="中国低空经济政策支持示意图" class="w-full h-80 object-cover rounded-lg shadow-lg" size="medium" aspect="wide" query="中国低空经济政策支持" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                  <h5 class="font-semibold text-primary mb-2">地方政府积极响应</h5>
+                  <p class="text-sm text-gray-700">
+                    全国已有超过29个省（区、市）将低空经济写入2024年政府工作报告，形成&#34;中央统筹、地方竞速&#34;的发展态势
+                    <a href="http://kgw.gz.gov.cn/xwzx/mtjj/content/post_10058320.html" class="citation-link" target="_blank">[38]</a>
+                    <a href="http://www.claei.com.cn/detail.php?id=286" class="citation-link" target="_blank">[52]</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="highlight-box p-6 rounded-xl mb-8">
+              <h4 class="font-semibold text-xl text-primary mb-4">战略意义</h4>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-rocket text-white text-xl"></i>
+                  </div>
+                  <h5 class="font-semibold mb-2">新质生产力</h5>
+                  <p class="text-sm text-gray-600">培育竞争新优势、打造增长新引擎</p>
+                </div>
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-users text-white text-xl"></i>
+                  </div>
+                  <h5 class="font-semibold mb-2">民生福祉</h5>
+                  <p class="text-sm text-gray-600">满足人民美好生活新需求</p>
+                </div>
+                <div class="text-center">
+                  <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-cogs text-white text-xl"></i>
+                  </div>
+                  <h5 class="font-semibold mb-2">技术创新</h5>
+                  <p class="text-sm text-gray-600">实现关键技术的&#34;换道超车&#34;</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Market Size -->
+          <div id="section-1-2" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">1.2 市场规模与增长预测</h3>
+
+            <!-- Market Size Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-lg mb-8">
+              <h4 class="font-semibold text-xl text-primary mb-6 text-center">低空经济市场规模预测（2023-2035）</h4>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="text-center p-4 bg-blue-50 rounded">
+                  <div class="text-2xl font-bold text-primary">5059.5亿元</div>
+                  <div class="text-sm text-gray-600 mt-1">2023年实际规模</div>
+                  <div class="text-xs text-blue-600 mt-1">同比增长33.8%</div>
+                </div>
+                <div class="text-center p-4 bg-blue-50 rounded">
+                  <div class="text-2xl font-bold text-primary">1.5万亿元</div>
+                  <div class="text-sm text-gray-600 mt-1">2025年预测规模</div>
+                </div>
+                <div class="text-center p-4 bg-blue-50 rounded">
+                  <div class="text-2xl font-bold text-primary">3.5万亿元</div>
+                  <div class="text-sm text-gray-600 mt-1">2035年预测规模</div>
+                </div>
+              </div>
+              <p class="text-sm text-gray-600 text-center">
+                数据来源：中国民航局预测
+                <a href="http://www.qstheory.cn/20250323/469907fce8314a69b6aea9267a26ee30/c.html" class="citation-link" target="_blank">[35]</a>
+                <a href="http://www.news.cn/fortune/20241130/535bc9b11387421e848eefbaa7f616a4/c.html" class="citation-link" target="_blank">[37]</a>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold text-xl text-primary mb-4">细分市场分析</h4>
+                <div class="space-y-4">
+                  <div class="border-l-4 border-blue-500 pl-4">
+                    <h5 class="font-semibold">无人机物流市场</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      2020年市场规模16.8亿元，预计2024年达到300亿元
+                      <a href="https://bg.qianzhan.com/report/detail/300/250626-e0600de6.html" class="citation-link" target="_blank">[46]</a>
+                    </p>
+                    <p class="text-sm text-gray-700 mt-1">
+                      预计2030年接近1500亿元，年复合增长率57.0%
+                      <a href="https://pdf.dfcfw.com/pdf/H3_AP202501081641860289_1.pdf" class="citation-link" target="_blank">[44]</a>
+                    </p>
+                  </div>
+                  <div class="border-l-4 border-green-500 pl-4">
+                    <h5 class="font-semibold">航空旅游市场</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      目前飞行量占比不足4%，发展潜力巨大
+                      <a href="https://www.ctnews.com.cn/guandian/m/content/2025-04/21/content_172907.html" class="citation-link" target="_blank">[49]</a>
+                    </p>
+                    <p class="text-sm text-gray-700 mt-1">
+                      重庆巫山、江苏苏州、安徽黄山等地已开展试点项目
+                      <a href="http://www.news.cn/fortune/20250513/7e7c68cbf5a043019d7af4bf8f47fc00/c.html" class="citation-link" target="_blank">[48]</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.efuav.com/97dfa2a26a15e1691b598f506253130a60a23e47.jpg" alt="物流无人机在城市配送货物" class="w-full h-64 object-cover rounded-lg shadow-lg" size="medium" aspect="wide" query="物流无人机城市配送" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Challenges -->
+          <div id="section-1-3" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">1.3 发展面临的挑战</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg">
+                <h4 class="font-semibold text-red-800 mb-3">
+                  <i class="fas fa-exclamation-triangle mr-2"></i>空域管理挑战
+                </h4>
+                <ul class="text-sm text-red-700 space-y-2">
+                  <li>• 空域资源精细化管理水平有待提高</li>
+                  <li>• 监管法规体系仍需完善</li>
+                  <li>• 军地民三方协同机制有待建立</li>
+                </ul>
+                <p class="text-xs text-red-600 mt-3">
+                  国家发改委专家明确指出低空经济管理体系建设亟待完善
+                  <a href="https://www.ndrc.gov.cn/wsdwhfz/202412/t20241230_1395328.html" class="citation-link" target="_blank">[32]</a>
+                </p>
+              </div>
+
+              <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg">
+                <h4 class="font-semibold text-yellow-800 mb-3">
+                  <i class="fas fa-tools mr-2"></i>基础设施滞后
+                </h4>
+                <ul class="text-sm text-yellow-700 space-y-2">
+                  <li>• 通用机场数量不足、布局不均</li>
+                  <li>• 通信导航监视系统建设滞后</li>
+                  <li>• 新型起降设施建设缓慢</li>
+                </ul>
+                <p class="text-xs text-yellow-600 mt-3">
+                  基础设施建设进展缓慢，成为规模化发展瓶颈
+                  <a href="https://www.ndrc.gov.cn/wsdwhfz/202412/t20241230_1395328.html" class="citation-link" target="_blank">[32]</a>
+                </p>
+              </div>
+
+              <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-lg">
+                <h4 class="font-semibold text-orange-800 mb-3">
+                  <i class="fas fa-microchip mr-2"></i>核心技术短板
+                </h4>
+                <ul class="text-sm text-orange-700 space-y-2">
+                  <li>• 高性能航空发动机依赖进口</li>
+                  <li>• 主控芯片、高精度传感器存在&#34;卡脖子&#34;</li>
+                  <li>• 先进复合材料研发能力不足</li>
+                </ul>
+                <p class="text-xs text-orange-600 mt-3">
+                  核心技术短板严重制约自主创新能力
+                  <a href="https://www.ndrc.gov.cn/wsdwhfz/202412/t20241230_1395328.html" class="citation-link" target="_blank">[32]</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 2: Talent Development -->
+      <section id="section-2" class="py-16 bg-base-200">
+        <div class="max-w-6xl mx-auto px-6">
+          <h2 class="font-serif text-4xl font-bold text-primary mb-12 text-center">2. 人才培养方案：可行性及市场分析</h2>
+
+          <!-- Talent Gap Analysis -->
+          <div id="section-2-1" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">2.1 人才需求现状与缺口分析</h3>
+
+            <div class="highlight-box p-8 rounded-xl mb-8">
+              <div class="text-center mb-6">
+                <div class="text-6xl font-bold text-red-600 mb-2">30万</div>
+                <div class="text-xl text-gray-700">专业人才缺口</div>
+                <p class="text-sm text-gray-600 mt-2">
+                  低空经济领域的专业人才缺口已高达30万，并且随着市场快速扩张，缺口仍在持续扩大
+                  <a href="https://blog.csdn.net/m0_50022182/article/details/149081720" class="citation-link" target="_blank">[1]</a>
+                </p>
+              </div>
+
+              <div class="grid md:grid-cols-4 gap-4">
+                <div class="text-center p-4 bg-white rounded-lg">
+                  <i class="fas fa-user-friends text-3xl text-blue-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800">飞行驾驶人员</h4>
+                  <p class="text-sm text-gray-600 mt-1">无人机驾驶员、eVTOL飞行员</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg">
+                  <i class="fas fa-wrench text-3xl text-green-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800">维修保障人员</h4>
+                  <p class="text-sm text-gray-600 mt-1">航空器维修、故障诊断</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg">
+                  <i class="fas fa-traffic-light text-3xl text-purple-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800">空域管理人员</h4>
+                  <p class="text-sm text-gray-600 mt-1">空中交通管制、飞行调度</p>
+                </div>
+                <div class="text-center p-4 bg-white rounded-lg">
+                  <i class="fas fa-chart-line text-3xl text-orange-600 mb-3"></i>
+                  <h4 class="font-semibold text-gray-800">数据处理人员</h4>
+                  <p class="text-sm text-gray-600 mt-1">数据分析、系统管理</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+              <div>
+                <h4 class="font-semibold text-xl text-primary mb-4">当前供给不足问题</h4>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg border-l-4 border-red-500">
+                    <h5 class="font-semibold text-red-800">数量缺口巨大</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      现有教育培训机构所能提供的毕业生和持证人员数量，与产业实际需求之间存在巨大鸿沟
+                    </p>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg border-l-4 border-yellow-500">
+                    <h5 class="font-semibold text-yellow-800">质量结构脱节</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      人才培养模式与产业实际需求存在脱节，课程设置偏重理论，缺乏实践环节
+                      <a href="https://blog.csdn.net/m0_50022182/article/details/149081720" class="citation-link" target="_blank">[1]</a>
+                    </p>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg border-l-4 border-blue-500">
+                    <h5 class="font-semibold text-blue-800">结构失衡严重</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      人才培养主要集中在操作层面，对研发设计、系统集成、空域管理等高层次人才培养能力薄弱
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <img src="https://kimi-web-img.moonshot.cn/img/wxx.shcac.edu.cn/56bd29bfc80170e858a8cdea2cc2d071da54b7cd.jpg" alt="航空维修专业学生在实训室进行实践操作" class="w-full h-80 object-cover rounded-lg shadow-lg" size="medium" aspect="wide" query="航空维修实训" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feasibility Study -->
+          <div id="section-2-2" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">2.2 人才培养体系建设的可行性</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+                  </div>
+                  <h4 class="font-semibold text-xl text-gray-800">高校专业设置</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    政策导向明确，国家战略支持
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    学科基础扎实，科研实力雄厚
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    市场需求驱动，就业前景广阔
+                  </li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                  <p class="text-xs text-gray-600">
+                    可设置&#34;低空技术与工程&#34;、&#34;无人机系统工程&#34;等新兴专业
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-handshake text-green-600 text-2xl"></i>
+                  </div>
+                  <h4 class="font-semibold text-xl text-gray-800">产教融合基地</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    企业参与意愿强烈
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    资源共享与优势互补
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    政策与资金支持有力
+                  </li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                  <p class="text-xs text-gray-600">
+                    可采取&#34;校中厂&#34;、&#34;厂中校&#34;等合作模式
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-certificate text-purple-600 text-2xl"></i>
+                  </div>
+                  <h4 class="font-semibold text-xl text-gray-800">定向技能培训</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    培训内容与岗位需求无缝对接
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    &#34;订单式&#34;培养模式吸引力强
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                    利用企业资源提升培训质量
+                  </li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-gray-200">
+                  <p class="text-xs text-gray-600">
+                    可推广&#34;1+X&#34;证书制度，提升培训效率
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Market Analysis -->
+          <div id="section-2-3" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">2.3 人才培养市场分析</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h4 class="font-semibold text-xl text-primary mb-4">市场规模与潜力</h4>
+                <div class="space-y-4">
+                  <div class="flex justify-between items-center p-3 bg-blue-50 rounded">
+                    <span class="font-medium">无人机驾驶员培训</span>
+                    <span class="text-blue-600 font-bold">快速增长</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-green-50 rounded">
+                    <span class="font-medium">维修技能培训</span>
+                    <span class="text-green-600 font-bold">需求旺盛</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-purple-50 rounded">
+                    <span class="font-medium">空管人员培训</span>
+                    <span class="text-purple-600 font-bold">新兴市场</span>
+                  </div>
+                  <div class="flex justify-between items-center p-3 bg-orange-50 rounded">
+                    <span class="font-medium">数据分析培训</span>
+                    <span class="text-orange-600 font-bold">潜力巨大</span>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-600 mt-4">
+                  低空教育培训市场正呈现出蓬勃发展的态势，市场需求不断增加
+                  <a href="https://www.parim.net/archives/1129" class="citation-link" target="_blank">[53]</a>
+                </p>
+              </div>
+
+              <div>
+                <img src="https://kimi-web-img.moonshot.cn/img/www.gov.mo/7cc16aefff35873f78869fd1fc20d33f8b56d209.jpeg" alt="航空培训课堂场景" class="w-full h-64 object-cover rounded-lg shadow-lg mb-4" size="medium" aspect="wide" query="航空培训课堂" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                <div class="bg-white p-4 rounded-lg shadow">
+                  <h5 class="font-semibold text-gray-800 mb-2">培训模式创新</h5>
+                  <p class="text-sm text-gray-700">
+                    虚拟仿真技术应用，采用&#34;先模拟、后实飞&#34;的培训模式，大大缩短培训周期，降低培训成本
+                    <a href="https://www.parim.net/archives/1129" class="citation-link" target="_blank">[53]</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <h4 class="font-semibold text-xl text-primary mb-6">主要市场参与者</h4>
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-4 border border-gray-200 rounded-lg">
+                  <i class="fas fa-university text-3xl text-blue-600 mb-3"></i>
+                  <h5 class="font-semibold text-gray-800">航空学校</h5>
+                  <p class="text-sm text-gray-600 mt-2">
+                    如湖南蔚蓝航空，已累计培训超过1800名飞行员
+                    <a href="https://fgw.changde.gov.cn/zhdt/gzdt/content_777911" class="citation-link" target="_blank">[55]</a>
+                  </p>
+                </div>
+                <div class="text-center p-4 border border-gray-200 rounded-lg">
+                  <i class="fas fa-chalkboard-teacher text-3xl text-green-600 mb-3"></i>
+                  <h5 class="font-semibold text-gray-800">培训机构</h5>
+                  <p class="text-sm text-gray-600 mt-2">
+                    专注于无人机、空管等特定领域培训，模式灵活
+                    <a href="https://www.parim.net/archives/1129" class="citation-link" target="_blank">[53]</a>
+                  </p>
+                </div>
+                <div class="text-center p-4 border border-gray-200 rounded-lg">
+                  <i class="fas fa-building text-3xl text-purple-600 mb-3"></i>
+                  <h5 class="font-semibold text-gray-800">政府部门</h5>
+                  <p class="text-sm text-gray-600 mt-2">
+                    负责制定标准、资质审核，提供政策支持和引导
+                    <a href="https://www.parim.net/archives/1129" class="citation-link" target="_blank">[53]</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <!-- Section 3: Policy Recommendations -->
+      <section id="section-3" class="py-16">
+        <div class="max-w-6xl mx-auto px-6">
+          <h2 class="font-serif text-4xl font-bold text-primary mb-12 text-center">3. 政策建议：推动低空经济高质量发展</h2>
+
+          <div class="mb-12">
+            <div class="highlight-box p-8 rounded-xl">
+              <h3 class="font-serif text-2xl font-bold text-primary mb-6 text-center">核心建议框架</h3>
+              <div class="mermaid-container">
+                <div class="mermaid-controls">
+                  <button class="mermaid-control-btn zoom-in" title="放大">
+                    <i class="fas fa-search-plus"></i>
+                  </button>
+                  <button class="mermaid-control-btn zoom-out" title="缩小">
+                    <i class="fas fa-search-minus"></i>
+                  </button>
+                  <button class="mermaid-control-btn reset-zoom" title="重置">
+                    <i class="fas fa-expand-arrows-alt"></i>
+                  </button>
+                  <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                    <i class="fas fa-expand"></i>
+                  </button>
+                </div>
+                <div class="mermaid" id="mermaid-chart">
+                  graph TD
+                  A[&#34;推动低空经济高质量发展&#34;] --&gt; B[&#34;完善顶层设计&#34;]
+                  A --&gt; C[&#34;强化基础设施&#34;]
+                  A --&gt; D[&#34;优化发展环境&#34;]
+                  A --&gt; E[&#34;深化人才培养&#34;]
+
+                  B --&gt; B1[&#34;加快空域管理改革&#34;]
+                  B --&gt; B2[&#34;制定统一标准&#34;]
+                  B --&gt; B3[&#34;建立协同机制&#34;]
+
+                  C --&gt; C1[&#34;建设机场网络&#34;]
+                  C --&gt; C2[&#34;支持技术研发&#34;]
+                  C --&gt; C3[&#34;推动5G+北斗应用&#34;]
+
+                  D --&gt; D1[&#34;加大政策支持&#34;]
+                  D --&gt; D2[&#34;鼓励社会投资&#34;]
+                  D --&gt; D3[&#34;培育产业集群&#34;]
+
+                  E --&gt; E1[&#34;建立培养体系&#34;]
+                  E --&gt; E2[&#34;推广订单培养&#34;]
+                  E --&gt; E3[&#34;吸引高端人才&#34;]
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy Area 1 -->
+          <div id="section-3-1" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">3.1 完善顶层设计与法规体系</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-blue-500">
+                  <h4 class="font-semibold text-lg text-blue-800 mb-3">
+                    <i class="fas fa-gavel mr-2"></i>加快空域管理改革
+                  </h4>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• 加快《中华人民共和国空域管理条例》正式出台</li>
+                    <li>• 推进&#34;一站式&#34;飞行计划审批平台建设</li>
+                    <li>• 建立低空飞行安全监管和应急响应体系</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                  <h4 class="font-semibold text-lg text-green-800 mb-3">
+                    <i class="fas fa-clipboard-check mr-2"></i>制定统一标准
+                  </h4>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• 制定飞行器技术标准</li>
+                    <li>• 规范运营服务标准</li>
+                    <li>• 完善基础设施标准</li>
+                    <li>• 统一人员资质标准</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-purple-500">
+                <h4 class="font-semibold text-lg text-purple-800 mb-3">
+                  <i class="fas fa-users-cog mr-2"></i>建立协同管理机制
+                </h4>
+                <div class="space-y-4">
+                  <div class="p-3 bg-purple-50 rounded">
+                    <h5 class="font-medium text-purple-700">国家层面</h5>
+                    <p class="text-sm text-gray-600 mt-1">
+                      成立高层次低空经济发展领导小组，统筹协调各部门工作
+                    </p>
+                  </div>
+                  <div class="p-3 bg-purple-50 rounded">
+                    <h5 class="font-medium text-purple-700">地方层面</h5>
+                    <p class="text-sm text-gray-600 mt-1">
+                      建立相应协调机构，确保国家政策有效落地
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy Area 2 -->
+          <div id="section-3-2" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">3.2 强化基础设施建设与技术创新</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <i class="fas fa-plane-departure text-4xl text-blue-600 mb-3"></i>
+                  <h4 class="font-semibold text-lg text-gray-800">机场网络建设</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li>• 科学规划全国通用机场网络</li>
+                  <li>• 建设适应新型航空器的配套设施</li>
+                  <li>• 完善机场配套服务功能</li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <i class="fas fa-microscope text-4xl text-green-600 mb-3"></i>
+                  <h4 class="font-semibold text-lg text-gray-800">核心技术研发</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li>• 加大基础研究投入</li>
+                  <li>• 建立企业为主体的创新体系</li>
+                  <li>• 完善科技成果转化机制</li>
+                </ul>
+              </div>
+
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="text-center mb-4">
+                  <i class="fas fa-satellite text-4xl text-purple-600 mb-3"></i>
+                  <h4 class="font-semibold text-lg text-gray-800">信息化建设</h4>
+                </div>
+                <ul class="text-sm text-gray-700 space-y-2">
+                  <li>• 加快5G-A网络覆盖</li>
+                  <li>• 深化北斗系统应用</li>
+                  <li>• 构建智能UTM系统</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy Area 3 -->
+          <div id="section-3-3" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">3.3 优化产业发展环境</h3>
+
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                  <h4 class="font-semibold text-xl text-primary mb-4">政策支持体系</h4>
+                  <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                      <h5 class="font-semibold text-blue-800">财政政策</h5>
+                      <p class="text-sm text-gray-700 mt-1">
+                        设立低空经济发展专项基金，提供研发补贴、贷款贴息等支持
+                      </p>
+                    </div>
+                    <div class="border-l-4 border-green-500 pl-4">
+                      <h5 class="font-semibold text-green-800">金融政策</h5>
+                      <p class="text-sm text-gray-700 mt-1">
+                        鼓励设立产业投资基金，创新金融产品和服务
+                      </p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 pl-4">
+                      <h5 class="font-semibold text-purple-800">税收政策</h5>
+                      <p class="text-sm text-gray-700 mt-1">
+                        全面落实高新技术企业税收优惠，允许设备加速折旧
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <img src="https://kimi-web-img.moonshot.cn/img/placeholder-0620/%E5%9B%BE%E7%89%8711.png" alt="政府官员与企业代表在会议上握手合作" class="w-full h-64 object-cover rounded-lg shadow" size="medium" aspect="wide" query="政企合作会议" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Policy Area 4 -->
+          <div id="section-3-4" class="mb-16">
+            <h3 class="font-serif text-2xl font-bold text-gray-800 mb-8">3.4 深化人才培养与引进机制</h3>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow-lg">
+                <h4 class="font-semibold text-xl text-primary mb-4">
+                  <i class="fas fa-graduation-cap mr-2"></i>建立多层次培养体系
+                </h4>
+                <div class="space-y-4">
+                  <div class="p-3 bg-blue-50 rounded">
+                    <h5 class="font-medium text-blue-800">高层次研究型人才</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      支持&#34;双一流&#34;高校设立交叉学科博士点、硕士点
+                    </p>
+                  </div>
+                  <div class="p-3 bg-green-50 rounded">
+                    <h5 class="font-medium text-green-800">应用型与工程型人才</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      推动高校开设新兴专业，推广现代学徒制
+                    </p>
+                  </div>
+                  <div class="p-3 bg-purple-50 rounded">
+                    <h5 class="font-medium text-purple-800">高技能人才</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      发展职业培训，建立统一技能等级认定体系
+                    </p>
+                  </div>
+                  <div class="p-3 bg-orange-50 rounded">
+                    <h5 class="font-medium text-orange-800">青少年后备人才</h5>
+                    <p class="text-sm text-gray-700 mt-1">
+                      将航空科普教育纳入中小学课程体系
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                  <h4 class="font-semibold text-xl text-primary mb-4">
+                    <i class="fas fa-handshake mr-2"></i>推广&#34;订单式&#34;培养
+                  </h4>
+                  <p class="text-sm text-gray-700 mb-4">
+                    借鉴湖南蔚蓝航空成功经验，推广&#34;招生即招工、入校即入企、校企联合培养&#34;模式
+                    <a href="https://fgw.changde.gov.cn/zhdt/gzdt/content_777911" class="citation-link" target="_blank">[55]</a>
+                  </p>
+                  <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="p-2 bg-blue-50 rounded">
+                      <div class="text-2xl font-bold text-blue-600">1800+</div>
+                      <div class="text-xs text-gray-600">累计培训飞行员</div>
+                    </div>
+                    <div class="p-2 bg-green-50 rounded">
+                      <div class="text-2xl font-bold text-green-600">100%</div>
+                      <div class="text-xs text-gray-600">就业率</div>
+                    </div>
+                    <div class="p-2 bg-purple-50 rounded">
+                      <div class="text-2xl font-bold text-purple-600">唯一</div>
+                      <div class="text-xs text-gray-600">湖南省培训资质</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                  <h4 class="font-semibold text-xl text-primary mb-4">
+                    <i class="fas fa-globe mr-2"></i>吸引高端人才
+                  </h4>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li>• 设立专项人才引进基金</li>
+                    <li>• 提供事业发展平台和机会</li>
+                    <li>• 完善生活服务保障</li>
+                    <li>• 建立知识价值导向分配机制</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section class="py-16 bg-primary text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+          <h2 class="font-serif text-3xl font-bold mb-6">展望未来</h2>
+          <p class="text-xl leading-relaxed mb-8">
+            中国低空经济正处于历史性发展机遇期。通过完善顶层设计、强化基础设施、优化发展环境、深化人才培养，我们有信心在这一万亿级新兴产业中实现跨越式发展，为构建现代化产业体系、实现高质量发展提供强劲动力。
+          </p>
+          <div class="grid md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+              <div class="text-4xl font-bold mb-2">万亿级</div>
+              <div class="text-sm">市场规模</div>
+            </div>
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+              <div class="text-4xl font-bold mb-2">30万</div>
+              <div class="text-sm">人才需求</div>
+            </div>
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+              <div class="text-4xl font-bold mb-2">29+</div>
+              <div class="text-sm">省份布局</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    // Initialize Mermaid
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            primaryColor: '#1e40af',
+            primaryTextColor: '#1f2937',
+            primaryBorderColor: '#3b82f6',
+            lineColor: '#64748b',
+            secondaryColor: '#e2e8f0',
+            tertiaryColor: '#f8fafc',
+            background: '#ffffff',
+            mainBkg: '#ffffff',
+            secondaryBkg: '#f8fafc',
+            tertiaryBkg: '#e2e8f0',
+            clusterBkg: '#f8fafc',
+            altBackground: '#f1f5f9',
+            nodeTextColor: '#1f2937',
+            textColor: '#1f2937',
+            edgeLabelBackground: '#ffffff',
+            fontSize: '14px',
+            fontFamily: 'Inter, sans-serif',
+            // Enhanced contrast colors
+            cScale0: '#1e40af',
+            cScale1: '#059669',
+            cScale2: '#7c3aed',
+            cScale3: '#dc2626',
+            cScale4: '#ea580c',
+            cScale5: '#0891b2',
+            cScale6: '#be123c',
+            cScale7: '#65a30d'
+        },
+        flowchart: {
+            htmlLabels: true,
+            curve: 'basis',
+            padding: 30,
+            nodeSpacing: 60,
+            rankSpacing: 100,
+            diagramPadding: 30,
+            useMaxWidth: true
+        },
+        fontFamily: 'Inter, sans-serif'
+    });
+
+    // Initialize Mermaid Controls for zoom and pan
+    function initializeMermaidControls() {
+        const containers = document.querySelectorAll('.mermaid-container');
+
+        containers.forEach(container => {
+        const mermaidElement = container.querySelector('.mermaid');
+        let scale = 1;
+        let isDragging = false;
+        let startX, startY, translateX = 0, translateY = 0;
+
+        // 触摸相关状态
+        let isTouch = false;
+        let touchStartTime = 0;
+        let initialDistance = 0;
+        let initialScale = 1;
+        let isPinching = false;
+
+        // Zoom controls
+        const zoomInBtn = container.querySelector('.zoom-in');
+        const zoomOutBtn = container.querySelector('.zoom-out');
+        const resetBtn = container.querySelector('.reset-zoom');
+        const fullscreenBtn = container.querySelector('.fullscreen');
+
+        function updateTransform() {
+            mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+            if (scale > 1) {
+            container.classList.add('zoomed');
+            } else {
+            container.classList.remove('zoomed');
+            }
+
+            mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+        }
+
+        if (zoomInBtn) {
+            zoomInBtn.addEventListener('click', () => {
+            scale = Math.min(scale * 1.25, 4);
+            updateTransform();
+            });
+        }
+
+        if (zoomOutBtn) {
+            zoomOutBtn.addEventListener('click', () => {
+            scale = Math.max(scale / 1.25, 0.3);
+            if (scale <= 1) {
+                translateX = 0;
+                translateY = 0;
+            }
+            updateTransform();
+            });
+        }
+
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+            updateTransform();
+            });
+        }
+
+        if (fullscreenBtn) {
+            fullscreenBtn.addEventListener('click', () => {
+            if (container.requestFullscreen) {
+                container.requestFullscreen();
+            } else if (container.webkitRequestFullscreen) {
+                container.webkitRequestFullscreen();
+            } else if (container.msRequestFullscreen) {
+                container.msRequestFullscreen();
+            }
+            });
+        }
+
+        // Mouse Events
+        mermaidElement.addEventListener('mousedown', (e) => {
+            if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+            isDragging = true;
+            startX = e.clientX - translateX;
+            startY = e.clientY - translateY;
+            mermaidElement.style.cursor = 'grabbing';
+            updateTransform();
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDragging && !isTouch) {
+            translateX = e.clientX - startX;
+            translateY = e.clientY - startY;
+            updateTransform();
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isDragging && !isTouch) {
+            isDragging = false;
+            mermaidElement.style.cursor = 'grab';
+            updateTransform();
+            }
+        });
+
+        document.addEventListener('mouseleave', () => {
+            if (isDragging && !isTouch) {
+            isDragging = false;
+            mermaidElement.style.cursor = 'grab';
+            updateTransform();
+            }
+        });
+
+        // 获取两点之间的距离
+        function getTouchDistance(touch1, touch2) {
+            return Math.hypot(
+            touch2.clientX - touch1.clientX,
+            touch2.clientY - touch1.clientY
+            );
+        }
+
+        // Touch Events - 触摸事件处理
+        mermaidElement.addEventListener('touchstart', (e) => {
+            isTouch = true;
+            touchStartTime = Date.now();
+
+            if (e.touches.length === 1) {
+            // 单指拖动
+            isPinching = false;
+            isDragging = true;
+
+            const touch = e.touches[0];
+            startX = touch.clientX - translateX;
+            startY = touch.clientY - translateY;
+
+            } else if (e.touches.length === 2) {
+            // 双指缩放
+            isPinching = true;
+            isDragging = false;
+
+            const touch1 = e.touches[0];
+            const touch2 = e.touches[1];
+            initialDistance = getTouchDistance(touch1, touch2);
+            initialScale = scale;
+            }
+
+            e.preventDefault();
+        }, { passive: false });
+
+        mermaidElement.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1 && isDragging && !isPinching) {
+            // 单指拖动
+            const touch = e.touches[0];
+            translateX = touch.clientX - startX;
+            translateY = touch.clientY - startY;
+            updateTransform();
+
+            } else if (e.touches.length === 2 && isPinching) {
+            // 双指缩放
+            const touch1 = e.touches[0];
+            const touch2 = e.touches[1];
+            const currentDistance = getTouchDistance(touch1, touch2);
+
+            if (initialDistance > 0) {
+                const newScale = Math.min(Math.max(
+                initialScale * (currentDistance / initialDistance),
+                0.3
+                ), 4);
+                scale = newScale;
+                updateTransform();
+            }
+            }
+
+            e.preventDefault();
+        }, { passive: false });
+
+        mermaidElement.addEventListener('touchend', (e) => {
+            // 重置状态
+            if (e.touches.length === 0) {
+            isDragging = false;
+            isPinching = false;
+            initialDistance = 0;
+
+            // 延迟重置isTouch，避免鼠标事件立即触发
+            setTimeout(() => {
+                isTouch = false;
+            }, 100);
+            } else if (e.touches.length === 1 && isPinching) {
+            // 从双指变为单指，切换为拖动模式
+            isPinching = false;
+            isDragging = true;
+
+            const touch = e.touches[0];
+            startX = touch.clientX - translateX;
+            startY = touch.clientY - translateY;
+            }
+
+            updateTransform();
+        });
+
+        mermaidElement.addEventListener('touchcancel', (e) => {
+            isDragging = false;
+            isPinching = false;
+            initialDistance = 0;
+
+            setTimeout(() => {
+            isTouch = false;
+            }, 100);
+
+            updateTransform();
+        });
+
+        // Enhanced wheel zoom with better center point handling
+        container.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const rect = container.getBoundingClientRect();
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const delta = e.deltaY > 0 ? 0.9 : 1.1;
+            const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+            // Adjust translation to zoom towards center
+            if (newScale !== scale) {
+            const scaleDiff = newScale / scale;
+            translateX = translateX * scaleDiff;
+            translateY = translateY * scaleDiff;
+            scale = newScale;
+
+            if (scale <= 1) {
+                translateX = 0;
+                translateY = 0;
+            }
+
+            updateTransform();
+            }
+        });
+
+        // Initialize display
+        updateTransform();
+        });
+    }
+
+    // Initialize mermaid controls when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeMermaidControls();
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Highlight active section in TOC
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('section[id]');
+        const scrollPos = window.scrollY + 100;
+
+        sections.forEach(section => {
+            const top = section.offsetTop;
+            const bottom = top + section.offsetHeight;
+            const id = section.getAttribute('id');
+            const link = document.querySelector(`a[href="#${id}"]`);
+
+            if (scrollPos >= top && scrollPos <= bottom) {
+                document.querySelectorAll('.toc-fixed a').forEach(a => a.classList.remove('bg-blue-100', 'text-blue-800'));
+                if (link) link.classList.add('bg-blue-100', 'text-blue-800');
+            }
+        });
+    });
+</script>
+  
+
+</body>
+</html>
